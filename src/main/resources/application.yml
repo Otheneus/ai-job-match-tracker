@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ai-job-match-tracker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:jobmatch}
+    username: ${DB_USER:jobmatch}
+    password: ${DB_PASSWORD:jobmatch}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: ${PORT:8080}
+
+app:
+  llm:
+    # auto = Claude when ANTHROPIC_API_KEY is set, otherwise the offline fake provider
+    provider: ${LLM_PROVIDER:auto}
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${LLM_MODEL:claude-opus-5-5}
+    base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com}
+    max-tokens: ${LLM_MAX_TOKENS:16000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
